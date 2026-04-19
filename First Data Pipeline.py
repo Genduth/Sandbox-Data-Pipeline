@@ -15,8 +15,20 @@ conn = pyodbc.connect(
 
 cursor = conn.cursor()
 
-cursor.execute("SELECT * FROM dbo.marketplace_items")
+hats = [
+    ("Shark Head", "Hat"),
+    ("Santa Hat 2024", "Hat"),
+    ("Easter Bonnet 2026", "Hat")
+]
 
+cursor.executemany(
+    "INSERT INTO dbo.marketplace_items (item_name, item_type) VALUES (?, ?)",
+    hats
+)
+
+conn.commit()
+
+cursor.execute("SELECT * FROM dbo.marketplace_items")
 rows = cursor.fetchall()
 
 for row in rows:
@@ -24,6 +36,3 @@ for row in rows:
 
 cursor.close()
 conn.close()
-
-
-
